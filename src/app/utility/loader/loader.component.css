@@ -1,0 +1,88 @@
+.loader-container{
+    width: 100%;
+    height: 100%;
+    position: relative;
+    top: 25%;
+    left: 34%;
+}
+.page-loader::after,
+.page-loader:before{
+    content: "";
+    position: absolute;
+    top: -10px;
+    left: -10px;
+    border-radius: 100%;
+    border: 10px solid transparent;
+    border-top-color: #3498db;
+    height: 100px;
+    width: 100px;
+}
+
+.page-loader:before{
+    z-index: 100;
+    animation: spin 1s linear infinite;
+}
+.page-loader::after{
+    border: 10px solid #5810cc;
+}
+
+@keyframes spin{
+    0% { 
+        -webkit-transform: rotate(0deg);
+        -ms-transform: rotate(0deg);
+        -o-transform: rotate(0deg);
+        transform: rotate(0deg); 
+    }
+    100% { 
+        -webkit-transform: rotate(360deg);
+        -ms-transform: rotate(360deg);
+        -o-transform: rotate(360deg);
+        transform: rotate(360deg); 
+    } 
+}
+
+.sb {
+    min-width: 350px; /* Set a default minimum width */
+    margin-left: -125px; /* Divide value of min-width by 2 */
+    text-align: center; /* Centered text */
+    border-radius: 2px; /* Rounded borders */
+    padding: 16px; /* Padding */
+    border-radius: 5px;
+    position: fixed; /* Sit on top of the screen */
+    z-index: 1; /* Add a z-index if needed */
+    left: 50%; /* Center the snackbar */
+    top: 40px; /* 30px from the bottom */
+    -webkit-animation: fadein 0.5s, fadeout 0.5s 2.5s;
+    animation: fadein 0.5s, fadeout 0.5s 2.5s;
+  }
+
+  .sb-error{
+    background-color: #E74C3C; /* Black background color */
+    color: #fff; /* White text color */
+  }
+
+  .sb-success{
+    background-color: #1ABC9C; /* Black background color */
+    color: #28282B; /* White text color */
+  }
+
+  /* Animations to fade the snackbar in and out */
+@-webkit-keyframes fadein {
+    from {top: 0; opacity: 0;}
+    to {top: 40px; opacity: 1;}
+  }
+  
+  @keyframes fadein {
+    from {top: 0; opacity: 0;}
+    to {top: 40px; opacity: 1;}
+  }
+  
+  @-webkit-keyframes fadeout {
+    from {top: 30px; opacity: 1;}
+    to {top: 0; opacity: 0;}
+  }
+  
+  @keyframes fadeout {
+    from {top: 30px; opacity: 1;}
+    to {top: 0; opacity: 0;}
+  }

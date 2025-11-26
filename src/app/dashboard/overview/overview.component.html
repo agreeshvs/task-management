@@ -1,0 +1,61 @@
+
+<app-create-task 
+        *ngIf="showCreateTaskForm" 
+        (CloseForm)="CloseCreateTaskForm()"
+        (emitTaskData)="createOrUpdateTask($event)"
+        [isEditMode] = "isEditMode"
+        [selectedTask] = "selectedTask"
+        [userList] = "userList"
+></app-create-task>
+<app-task-details *ngIf="showTaskDetails" 
+   (closeDetailView)="closeTaskDetails()"
+   [currentTaskDetails] = "taskDetails"
+></app-task-details>
+<div class="dashboard-container">
+    <div style="display: flex;">
+        <div style="width: 50%">
+            <h2>Dashboard</h2>
+        </div>
+        <div style="width: 50%; text-align: right;">
+            <button class="create-task-btn" (click)="OpenCreateTaskForm()">Create Task</button>
+            <button class="create-task-btn" (click)=" fetchAllTasks()" >Fetch Tasks</button>
+            <button class="create-task-btn" (click)="clearAllTask()"  >Clear Tasks</button>
+        </div>
+    </div>
+
+    <hr>
+
+    <app-loader *ngIf="loadingTask"></app-loader>
+    <app-snackbar *ngIf="errorMessage" [errorMessage]="errorMessage"></app-snackbar>
+    <ng-container *ngIf="!loadingTask">
+         <div class="dashboard-item-container" *ngIf="taskList && taskList.length > 0; else noTaskTemplate">
+            <div class="task-item" *ngFor="let task of taskList" [ngClass]="'task-'+task.status">
+                <div class="task-title">
+                    <h3>{{task.title}}</h3>
+                </div>
+                <p><b>Assigned to: </b>{{task.assignee}}</p>
+                <p><b>Priority: </b>{{task.priority}}</p>
+                <p><b>Status: </b>{{task.status}}</p>
+                <div class="task-action-icons">
+                    <button class="task-action-btn" title="Detail" (click)="showCurrentTaskDetails(task.id)">
+                        <i class="fa fa-info-circle" aria-hidden="true"></i>
+                    </button>
+                    <button class="task-action-btn" title="Edit" (click)="onEditTask(task.id)">
+                        <i class="fa fa-pencil-square-o" aria-hidden="true"></i>
+                    </button>
+                    <button class="task-action-btn" title="Delete" (click)="deleteTask(task.id)">
+                        <i class="fa fa-trash" aria-hidden="true"></i>
+                    </button>            
+                </div>
+            </div>
+            </div>
+        <ng-template #noTaskTemplate>
+            <p class="no-task">No task has been created Yet</p>
+        </ng-template>
+    </ng-container>
+   
+
+</div>
+
+
+

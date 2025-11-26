@@ -1,0 +1,52 @@
+<div class="app-login-form">
+    <h2>
+        {{ isLoginMode ? 'Login Here' : 'Signup Here'}}
+    </h2>
+    <app-loader *ngIf="isLoading"></app-loader>
+    <app-snackbar *ngIf="errorMessage" [errorMessage]="errorMessage"></app-snackbar>
+    <form #loginForm="ngForm" (ngSubmit)="onSubmit(loginForm)" *ngIf="!isLoading">
+        <div class="form-input">
+            <label>Email Address</label>
+            <input type="email" placeholder="Email address" 
+                name="email"  required
+                ngModel
+                email>
+        </div>
+        <div class="form-input">
+            <label>Password</label>
+            <input type="password" 
+                placeholder="Password" 
+                name="password"
+                required
+                ngModel
+                minlength="8">
+        </div>
+        <div class="form-input" *ngIf="!isLoginMode">
+            <label>Name</label>
+            <input type="text" 
+                placeholder="Name" 
+                name="name"
+                required
+                ngModel>
+        </div>
+        <div class="form-input" *ngIf="!isLoginMode">
+            <label>Phone Number</label>
+            <input type="text" 
+                placeholder="Phone Number" 
+                name="phone"
+                required
+                ngModel>
+        </div> 
+        <button type="submit" class="app-login-btn" 
+            [disabled]="!loginForm.valid" >
+            {{ isLoginMode ? 'Login' : 'Signup'}}</button>
+        <p> 
+            {{ isLoginMode ? "Don't have an account?" : "Already have an account?"}} 
+            <button class="app-toggle-btn" type="button" 
+                (click)="toggleMode()">
+                {{ isLoginMode ? 'Register here' : 'Login Here'  }}
+            </button>
+        </p>
+        
+    </form>
+</div>

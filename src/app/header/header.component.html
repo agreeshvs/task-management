@@ -1,0 +1,34 @@
+<div class="app-header">
+    <!--APP LOGO-->
+    <div class="app-header-logo">
+        <h2>Task Management</h2>
+    </div>
+
+    <!--APP NAVBAR-->
+    <div class="app-header-navbar flex justify-end">
+        <a routerLink="/">HOME</a>
+        <div>
+          <div class="dropdown" *ngIf="isUserLoggedIn">
+            <button class="">DASHBOARD
+              <i class="fa fa-caret-down"></i>
+            </button>
+            <ul class="menu dropdown-content bg-base-100 rounded-box z-1 w-52 p-2 shadow-sm">
+              <li><a routerLink="dashboard/overview">OVERVIEW</a></li>
+              <li><a routerLink="dashboard/stats">STATS</a></li>
+            </ul>
+          </div>
+        </div>    
+        <!-- <div class="dropdown" *ngIf="isUserLoggedIn">
+            <button class="dropbtn">DASHBOARD 
+              <i class="fa fa-caret-down"></i>
+            </button>
+            <div class="dropdown-content">
+              <a routerLink="dashboard/overview">OVERVIEW</a>
+              <a routerLink="dashboard/stats">STATS</a>
+              <a routerLink="dashboard/more">MORE LINK</a>
+            </div>
+        </div> -->
+        <a routerLink="/login" *ngIf="!isUserLoggedIn">LOGIN</a>
+        <a *ngIf="isUserLoggedIn" (click)="logout()">LOGOUT</a>
+    </div>
+</div>
